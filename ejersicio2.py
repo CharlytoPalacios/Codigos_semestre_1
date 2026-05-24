@@ -1,113 +1,119 @@
-#Representacion de las notas con las calificaciones.
-#Variables
+#Desarrolla un programa en Python que administre los registros de habitaciones recién disponibles en el Hotel Corporativo Internacional. El programa debe validar correctamente todos los datos ingresados. 
 opc = 0
-notas_aprobadas = 0
-notas_desaprobadas = 0
-notas = 0
-variedad_notas = 0
-suma_notas = 0
-nota_mayor = 0.0
-nota_menor = 8.0
-#Menu de las notas
+conteo_estandar = 0
+conteo_ejecutivo = 0
+tarifa_nocturna = 0
+tarifa_estandar = 0
+tarifa_ejecutivo = 0
+cantidad_habitaciones = 0
+#Interfaz del programa
+print("\nBienvenido a nuestro sistema")
+print("¡Bienvenido al sistema de hotel internacional!")
+#Agregar el menu con las opciones de la manera requerida
 while (True):
-    if opc !=3 :
-        print("\n---PROMEDIO DE NOTAS---")
-        print("[1]<----Ingrese sus notas")
-        print("[2]<----Resultados de las notas")
-        print("[3]<----Salir del programa")
-        #Evaluar la pregunta la opcion al usuario
+    if opc != 6:
+        print("\n===MENU PRINCIPAL===")
+        print("[1]<----Clasificacion y Funcionalidades Principal")
+        print("[2]<----Cantidad de habitaciones")
+        print("[3]<----Regristro por habitaciones")
+        print("[4]<----Clasificacion de habitaciones")
+        print("[5]<----Contadores automaticos")
+        print("[6]<----Salir del programa")
         while (True):
-            try :
-                opc = int(input("Ingrese que opcion quiere colocar: "))
-            
-            except ValueError :
-                print("ERROR = No se puede colocar letras solo numeros")
-            if opc < 1 or opc > 3:
-                print("El numero no esta dentro del rango de opciones")
-            break
-
-    if opc == 1:
-        #Colocar la cantidad de notas que quiere colocar el usuario para ponerle un ciclo for
-        while(True):
-            print("\n---VALORES DE NOTAS---")
-            try :
-                variedad_notas = int(input("Ingrese cuantas notas quiere ingresar: "))
-
+            try:
+                opc = int(input("Ingrese que opcion desea colocar: "))
             except ValueError:
-                print("ERROR = No se puede colocar letras solo numeros")
-            if variedad_notas < 1 :
-                print("No puede ser un valor menor a uno ")
-            if variedad_notas >= 1:
-                break
-        #Con lo dado arriba el for intercepta el dato y preguntas las veces que se le pidio
-        for i in range(variedad_notas) :
-            while (True):
-                try:
-                    notas = float(input("¿Que notas vas a ingresar?: "))
-
-                except ValueError:
-                    print("ERROR = No se puede colocar letras solo numeros")
-                if notas < 1.0 or notas >  7.0 :
-                    print("No esta en el rango de notas del 1 al 7")
-                else :
-                    suma_notas += notas
-                    break
-            #Condiciones para evaluar lo pedido
-            if notas >= 4.0:
-                notas_aprobadas += 1
-            
-            if notas < 4.0:
-                notas_desaprobadas += 1
-        #Donde esta las notas mayores y menores
-            if variedad_notas >=  2 :
-                if notas > nota_mayor:
-                    nota_mayor = notas
-                if notas <  nota_menor :
-                    nota_menor = notas
-        
-
-    #Aca se visualiza las notas
-    if opc == 2:
-        print("\n---Visualizacion de notas---")
-        #Se evalua por si no han pasado por la opcion 1
-        if variedad_notas == 0 :
-            print("Aun no se ha registrado ninguna nota")
-        else:
-            print(f"Esta es la cantidad de notas aprobadas : {notas_aprobadas}")
-        
-
-        if variedad_notas == 0 :
-            print("Aun no se ha registrado ninguna nota")
-        else :    
-            print(f"Esta es la cantidad de notas desaprobadas : {notas_desaprobadas}")    
+                print("ERROR = No se puede ingresar letras al sistema.")
+                continue
+            if opc <= 0 or opc > 6:
+                print("No estan las opciones dentro del sistema")
+            break
     
-
-        #Evluar si hay o no hay
-        if variedad_notas == 0 :
-            print("Aun no se ha registrado ninguna nota")
-        else :
-            print(f"Esta es la nota mayor : {nota_mayor}")
-       
-        #Evluar si hay o no hay
-        if variedad_notas == 0 :
-            print("Aun no se ha registrado ninguna nota")
-        else :
-            print(f"Esta es la nota menor : {nota_menor}") 
-        
-
-        #Calculo de promedio
-        if notas == 0 :
-            print("ERROR = Aun no se ha colocado ninguna nota")
-        if variedad_notas >=2 :
-            try :
+    if opc == 1:
+        #En la clasificacion suite ejecutiva,estandar y la nocturna
+        print("\n---CLASIFICAR HABITACIONES---")
+        while(True):
+            #Ir clasificando cada habitacion
+            try:
+                tarifa_ejecutivo = int(input("Tarifas ejecutivas cuantas hay: "))
+            except ValueError:
+                print("No se pueden ingresar letras ni nada correspondientre a pesos chilenos")
+            if tarifa_ejecutivo <= 0 :
+                print("No puede ser un numero menor a 0")
+                continue
+            try:
+                tarifa_estandar = int(input("Tarifas estandar cuantas hay: "))
+            except ValueError:
+                print("No se pueden ingresar letras ni nada correspondientre a pesos chilenos")
+            if tarifa_estandar <= 0 :
+                print("No puede ser un numero menor a 0")
                 
-                promedio = suma_notas/variedad_notas
-                print(f"Este es el promedio de sus notas: {promedio:.1f}") 
-            except ZeroDivisionError:
-                print("ERROR = Aun no se ha colocado ninguna nota")
-        elif variedad_notas == 1:
-            print(f"Su unica nota es: {notas}")
-        
+            
+            else:
+                print("\n---HABITACIONES CLASIFICADAS---")
+                print(f"La tarifa ejecutiva hay una cantidad de {tarifa_ejecutivo} espacios")
+                print(f"La tarifa estandar hay una cantidad de {tarifa_estandar} espacios")
+                break
+    if opc == 2:
+        print("\n---CANTIDAD DE HABITACIONES---")
+        while (True):
+            try:
+                cantidad_habitaciones = int(input("Ingrese la cantidad de habitaciones que habran : "))
+            except ValueError :
+                print("No se pueden ingrsar letras al sistema")
+            if cantidad_habitaciones <= 0 :
+                print("¡Cantidad inválida! Ingresa un entero positivo para continuar.")
+            else : 
+                break
+    
     if opc == 3:
-        print("\nSALIENDO DEL PROGRAMA...")
+        print("\n---CANTIDAD DE HABITACIONES---")
+        while (True):
+            caracteres = input("Ingrese el registro : ")
+            #E  s para contar los epsacios que quedan
+            caracteres_espacios = caracteres.count(' ')
+            #Prohibe al usuario pasar si hay un espacio
+            if caracteres_espacios > 0:
+                print("No pueden haber espacios")
+                continue
+            #Si existen menos caracteres no puedes ingresar
+            elif len(caracteres) < 6:
+                print("No puede haber menos de 6 caracteres")
+                continue
+            #Se cumplio el numero
+            else :
+                print("¡Es correcto la habitacion ingresada!")
+            
+            #Contabilizar la tarifa nocturna
+            try:
+                tarifa_nocturna = int(input("Tarifa cuanto cuesta: $"))
+            except ValueError:
+                print("No se pueden ingresar letras ni nada correspondientre a pesos chilenos")
+            if tarifa_nocturna <= 0 :
+                print("Error tarifario! Ingresa un número entero positivo para la tarifa nocturna")
+            if tarifa_nocturna > 9000 :
+                 conteo_ejecutivo += 1
+
+            if tarifa_nocturna <= 9000 :
+                conteo_estandar += 1
+            break
+    if opc == 4:
+        print("\n---CLASIFICACION HABITACIONES---")
+        if tarifa_nocturna == 0 :
+            print("No se ha ingresado ninguna habitacion")
+
+        elif tarifa_nocturna > 9000 :
+            print("Tienes el suiete ejecutivo")
+           
+        else  :
+            print("Tienes la habitacion estandar")
+            
+    if opc == 5:
+        print("\n---CONTADORES DE HABITACIONES---")
+        print(f"El numero de tarifas ejecutivas son de: {tarifa_ejecutivo}")
+        print(f"El numero de tarifas estandar son de: {tarifa_estandar}")
+    
+    if opc == 6:
+        print("\n---SALIENDO DEL PROGRAMA---")
+        print(f"¡El hotel cuenta con {conteo_ejecutivo} Suites Ejecutivas y {conteo_estandar} Habitaciones Estándar! ¡Check-in disponible!")
         break
